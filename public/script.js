@@ -1,5 +1,4 @@
-// Remplace cette adresse par l'URL de ton service Render.
-const API_BASE = "https://TON-SERVICE.onrender.com";
+const API_BASE = "https://youtube-analytics-platform-1.onrender.com";
 
 const form = document.getElementById("searchForm");
 const input = document.getElementById("channelInput");
@@ -58,9 +57,11 @@ form.addEventListener("submit", async (event) => {
 
     message.textContent = "Channel successfully found!";
     message.classList.add("success");
+
   } catch (error) {
     message.textContent = error.message;
     message.classList.add("error");
+
   } finally {
     button.disabled = false;
     button.innerHTML = 'Search <span>→</span>';
