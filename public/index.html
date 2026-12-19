@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090910">
+  <title>VYRO — YouTube Analytics</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="navbar">
+    <a class="logo" href="#">VYRO<span>.</span></a>
+    <span class="nav-label">YOUTUBE ANALYTICS</span>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="tag"><span class="dot"></span> YOUTUBE ANALYTICS PLATFORM</div>
+      <h1>Understand your<br><span>channel's growth.</span></h1>
+      <p class="subtitle">
+        Explore YouTube channel statistics, track views and discover creators.
+      </p>
+
+      <form id="searchForm" class="search-box">
+        <span class="search-icon">⌕</span>
+        <input
+          id="channelInput"
+          type="text"
+          placeholder="Enter a YouTube channel name or handle..."
+          autocomplete="off"
+          required
+        >
+        <button type="submit" id="searchButton">Search <span>→</span></button>
+      </form>
+
+      <p class="hint">Try a channel name, @handle or channel ID.</p>
+      <p id="message" class="message"></p>
+    </section>
+
+    <section id="results" class="results hidden">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">CHANNEL OVERVIEW</p>
+          <h2>Channel statistics</h2>
+        </div>
+        <span class="live-label"><span class="dot"></span> LIVE DATA</span>
+      </div>
+
+      <div class="channel-card">
+        <img id="channelImage" src="" alt="Channel avatar">
+        <div class="channel-info">
+          <h3 id="channelName">Channel name</h3>
+          <p id="channelHandle"></p>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <article class="stat-card">
+          <span>SUBSCRIBERS</span>
+          <strong id="subscribers">—</strong>
+        </article>
+        <article class="stat-card">
+          <span>TOTAL VIEWS</span>
+          <strong id="views">—</strong>
+        </article>
+        <article class="stat-card">
+          <span>VIDEOS</span>
+          <strong id="videos">—</strong>
+        </article>
+      </div>
+
+      <p class="data-note">
+        Statistics are provided by the YouTube Data API. Some subscriber
+        counts may be hidden or rounded by YouTube.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <span class="logo">VYRO<span>.</span></span>
+    <p>Made for creators. © 2026 VYRO</p>
+  </footer>
+</body>
+</html>
