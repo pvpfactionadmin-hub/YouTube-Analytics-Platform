@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -9,77 +10,211 @@
   <script src="script.js" defer></script>
 </head>
 <body>
-  <header class="navbar">
-    <a class="logo" href="#">VYRO<span>.</span></a>
-    <span class="nav-label">YOUTUBE ANALYTICS</span>
-  </header>
 
-  <main>
-    <section class="hero">
-      <div class="tag"><span class="dot"></span> YOUTUBE ANALYTICS PLATFORM</div>
-      <h1>Understand your<br><span>channel's growth.</span></h1>
-      <p class="subtitle">
-        Explore YouTube channel statistics, track views and discover creators.
-      </p>
+<header class="navbar">
+  <a class="logo" href="#">VYRO<span>.</span></a>
+  <nav>
+    <a href="#dashboard">Dashboard</a>
+    <a href="#videos">Videos</a>
+    <a href="#search">Search</a>
+  </nav>
+  <span class="api-status"><i></i> API ONLINE</span>
+</header>
 
-      <form id="searchForm" class="search-box">
-        <span class="search-icon">⌕</span>
-        <input
-          id="channelInput"
-          type="text"
-          placeholder="Enter a YouTube channel name or handle..."
-          autocomplete="off"
-          required
-        >
-        <button type="submit" id="searchButton">Search <span>→</span></button>
-      </form>
+<main>
+  <section class="search-section" id="search">
+    <div>
+      <p class="eyebrow">YOUTUBE CREATOR INTELLIGENCE</p>
+      <h1>Channel Analytics</h1>
+      <p class="muted">Explore creators, videos and channel performance.</p>
+    </div>
 
-      <p class="hint">Try a channel name, @handle or channel ID.</p>
-      <p id="message" class="message"></p>
-    </section>
+    <form id="searchForm" class="search-box">
+      <input id="channelInput" placeholder="Channel name, @handle or channel ID..." required>
+      <button id="searchButton">Search →</button>
+    </form>
+    <p id="message" class="message"></p>
+  </section>
 
-    <section id="results" class="results hidden">
-      <div class="section-heading">
+  <section id="dashboard" class="hidden">
+
+    <div class="channel-header panel">
+      <img id="channelImage" src="" alt="Channel">
+      <div class="channel-details">
+        <h2 id="channelName">Channel</h2>
+        <p id="channelHandle" class="muted"></p>
+        <p id="channelDescription" class="description"></p>
+      </div>
+      <span class="live">LIVE DATA</span>
+    </div>
+
+    <div class="section-title">
+      <div>
+        <p class="eyebrow">CHANNEL OVERVIEW</p>
+        <h2>Performance</h2>
+      </div>
+      <span id="channelDate" class="muted"></span>
+    </div>
+
+    <div class="stats-grid">
+      <article class="stat-card">
+        <span>SUBSCRIBERS</span>
+        <strong id="subscribers">—</strong>
+        <small>Public channel count</small>
+      </article>
+      <article class="stat-card">
+        <span>TOTAL VIEWS</span>
+        <strong id="views">—</strong>
+        <small>Lifetime views</small>
+      </article>
+      <article class="stat-card">
+        <span>TOTAL VIDEOS</span>
+        <strong id="videosCount">—</strong>
+        <small>Published videos</small>
+      </article>
+      <article class="stat-card">
+        <span>AVG VIEWS / VIDEO</span>
+        <strong id="averageViews">—</strong>
+        <small>Lifetime views ÷ videos</small>
+      </article>
+    </div>
+
+    <div class="section-title">
+      <div>
+        <p class="eyebrow">ESTIMATED PERFORMANCE</p>
+        <h2>Revenue estimator</h2>
+      </div>
+      <span class="muted">Illustrative only</span>
+    </div>
+
+    <div class="panel revenue-panel">
+      <div>
+        <label for="rpm">Assumed RPM (€ per 1,000 views)</label>
+        <input id="rpm" type="number" min="0" max="100" step="0.1" value="2.5">
+        <small>Adjust this assumption to explore possible earnings.</small>
+      </div>
+      <div class="revenue-results">
         <div>
-          <p class="eyebrow">CHANNEL OVERVIEW</p>
-          <h2>Channel statistics</h2>
+          <span>LOW ESTIMATE</span>
+          <strong id="revenueLow">—</strong>
         </div>
-        <span class="live-label"><span class="dot"></span> LIVE DATA</span>
-      </div>
-
-      <div class="channel-card">
-        <img id="channelImage" src="" alt="Channel avatar">
-        <div class="channel-info">
-          <h3 id="channelName">Channel name</h3>
-          <p id="channelHandle"></p>
+        <div>
+          <span>HIGH ESTIMATE</span>
+          <strong id="revenueHigh">—</strong>
         </div>
       </div>
-
-      <div class="stats-grid">
-        <article class="stat-card">
-          <span>SUBSCRIBERS</span>
-          <strong id="subscribers">—</strong>
-        </article>
-        <article class="stat-card">
-          <span>TOTAL VIEWS</span>
-          <strong id="views">—</strong>
-        </article>
-        <article class="stat-card">
-          <span>VIDEOS</span>
-          <strong id="videos">—</strong>
-        </article>
-      </div>
-
       <p class="data-note">
-        Statistics are provided by the YouTube Data API. Some subscriber
-        counts may be hidden or rounded by YouTube.
+        Estimates use lifetime views and an assumed RPM range.
+        They are not actual creator earnings and do not account for
+        monetization eligibility, Shorts, geography, ad inventory or
+        revenue-sharing differences.
       </p>
-    </section>
-  </main>
+    </div>
 
-  <footer>
-    <span class="logo">VYRO<span>.</span></span>
-    <p>Made for creators. © 2026 VYRO</p>
-  </footer>
+    <div class="section-title" id="videos">
+      <div>
+        <p class="eyebrow">CONTENT LIBRARY</p>
+        <h2>Latest videos</h2>
+      </div>
+      <span id="videoCountLabel" class="muted"></span>
+    </div>
+
+    <div class="video-toolbar">
+      <input id="videoFilter" placeholder="Filter videos by title...">
+      <select id="videoSort">
+        <option value="recent">Most recent</option>
+        <option value="views">Most views</option>
+        <option value="likes">Most likes</option>
+        <option value="comments">Most comments</option>
+      </select>
+    </div>
+
+    <div id="videoGrid" class="video-grid"></div>
+
+    <p class="data-note">
+      YouTube provides public video statistics. Historical daily views
+      and private revenue data are not available through this public API.
+    </p>
+
+  </section>
+
+  <section id="videoDetails" class="panel hidden">
+    <div class="section-title">
+      <div>
+        <p class="eyebrow">VIDEO ANALYTICS</p>
+        <h2>Video details</h2>
+      </div>
+      <button id="closeVideo" class="secondary-button">← Back to channel</button>
+    </div>
+
+    <div class="video-detail-header">
+      <img id="detailThumbnail" src="" alt="Video thumbnail">
+      <div>
+        <h2 id="detailTitle"></h2>
+        <p id="detailDate" class="muted"></p>
+        <a id="detailYoutubeLink" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>
+      </div>
+    </div>
+
+    <div class="stats-grid">
+      <article class="stat-card">
+        <span>VIEWS</span>
+        <strong id="detailViews">—</strong>
+      </article>
+      <article class="stat-card">
+        <span>LIKES</span>
+        <strong id="detailLikes">—</strong>
+      </article>
+      <article class="stat-card">
+        <span>COMMENTS</span>
+        <strong id="detailComments">—</strong>
+      </article>
+      <article class="stat-card">
+        <span>ENGAGEMENT RATE</span>
+        <strong id="detailEngagement">—</strong>
+      </article>
+    </div>
+
+    <div class="section-title">
+      <div>
+        <p class="eyebrow">REVENUE ESTIMATION</p>
+        <h2>Potential earnings</h2>
+      </div>
+    </div>
+
+    <div class="panel revenue-panel">
+      <div>
+        <label for="videoRpm">Assumed RPM (€)</label>
+        <input id="videoRpm" type="number" min="0" max="100" step="0.1" value="2.5">
+      </div>
+      <div class="revenue-results">
+        <div>
+          <span>LOW ESTIMATE</span>
+          <strong id="videoRevenueLow">—</strong>
+        </div>
+        <div>
+          <span>HIGH ESTIMATE</span>
+          <strong id="videoRevenueHigh">—</strong>
+        </div>
+      </div>
+      <p class="data-note">
+        Illustrative estimate only. Actual revenue is private.
+      </p>
+    </div>
+
+    <div class="panel description-panel">
+      <h3>Description</h3>
+      <p id="detailDescription"></p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <a class="logo" href="#">VYRO<span>.</span></a>
+  <p>Independent YouTube statistics platform · © 2026 VYRO</p>
+</footer>
+
 </body>
 </html>
+
