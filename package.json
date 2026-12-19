@@ -1,16 +1,17 @@
+
 {
-  "name": "vyro-youtube-analytics",
-  "version": "1.0.0",
-  "description": "VYRO - YouTube Analytics Platform",
+  "name": "vyro-analytics",
+  "version": "2.0.0",
+  "description": "YouTube Analytics Platform",
   "main": "server/server.js",
   "scripts": {
     "start": "node server/server.js"
   },
-  "dependencies": {
-    "cors": "^2.8.5",
-    "express": "^5.1.0"
-  },
   "engines": {
     "node": ">=18"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.2"
   }
 }
